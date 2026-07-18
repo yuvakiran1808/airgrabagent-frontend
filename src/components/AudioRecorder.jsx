@@ -6,20 +6,16 @@ export default function AudioRecorder({ onAudioReady, isProcessing }) {
   const audioChunksRef = useRef([]);
 
   const toggleRecording = async () => {
-    // If we are currently recording, STOP the recording
     if (isRecording) {
       if (mediaRecorderRef.current) {
         mediaRecorderRef.current.stop();
         setIsRecording(false);
-        // Turn off the microphone hardware light in the browser tab
         mediaRecorderRef.current.stream.getTracks().forEach(track => track.stop());
       }
       return;
     }
 
-    // If we are NOT recording, START the recording
     try {
-      // Request microphone access with built-in noise reduction
       const stream = await navigator.mediaDevices.getUserMedia({ 
         audio: { 
           noiseSuppression: true, 
@@ -54,7 +50,6 @@ export default function AudioRecorder({ onAudioReady, isProcessing }) {
   return (
     <div style={{ textAlign: 'center', margin: '2rem 0' }}>
       
-      {/* Pulsing visual indicator when recording */}
       <div style={{ height: '30px', marginBottom: '10px' }}>
         {isRecording && (
           <span style={{ 
@@ -86,10 +81,9 @@ export default function AudioRecorder({ onAudioReady, isProcessing }) {
       >
         {isProcessing 
           ? "Processing..." 
-          : (isRecording ? "⏹️ Tap to Stop" : "🎤 Tap to Start")}
+          : (isRecording ? "⏹️ Done speaking" : "🎤 Ask Airgrab")}
       </button>
 
-      {/* Adding a quick CSS keyframe for the pulsing text effect */}
       <style>
         {`
           @keyframes pulse {

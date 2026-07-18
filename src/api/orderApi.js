@@ -2,7 +2,6 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080
 
 export const processVoiceOrder = async (audioBlob) => {
   const formData = new FormData();
-  // The key 'file' matches your backend @RequestParam("file")
   formData.append('file', audioBlob, 'voice-order.webm');
 
   try {
@@ -22,3 +21,26 @@ export const processVoiceOrder = async (audioBlob) => {
     throw error;
   }
 };
+
+
+export const processTextOrder = async (text) =>{
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/process-text`,{
+       method:'POST',
+       headers:{
+        'Content-Type': 'application/json',
+       },
+       body: JSON.stringify({text}),
+     });
+
+     if(!response.ok)
+     {
+       throw new Error("failed to process text");
+     }
+
+     return await response.json();
+
+    } catch (error) {
+        throw error;
+    }
+}
